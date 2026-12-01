@@ -100,7 +100,6 @@ acme/
   CLAUDE.md                   tracked, when using Claude Code: @AGENTS.md
   .claude/, .opencode/        tracked as needed: harness config and skills
   .envrc.local                ignored: local identity and credentials
-  .home/                      ignored: harness config state, cache, and logins
   .direnv/                    ignored: direnv state
   memory/                     ignored: local checkout of configured Git memory
   repositories/<repository>/ ignored: source base clones
@@ -110,9 +109,9 @@ acme/
 The blueprint tells agents where to find memory and how to start a task
 without needing the workspace skill. Put harness config and skills where
 the selected harness reads them. Use the launcher to start at the workspace
-root in the pinned environment with workspace-local `HOME` and `XDG_*`
-directories. This keeps personal harness settings out of ordinary runs;
-it is not a filesystem or network sandbox.
+root in the pinned environment. The harness keeps the owner's own home,
+configuration, and logins as a layer on top of the blueprint; see
+[configuration layers](layers.md).
 
 ### Manifest (NORMATIVE)
 

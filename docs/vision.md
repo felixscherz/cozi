@@ -44,6 +44,14 @@ but design choices should not block the later ones.
 
 ## Principles
 
+- **The blueprint is the baseline; owners layer on top.**
+  Every workspace gets the blueprint's harness versions, tools,
+  instructions, skills, settings, and MCP servers.
+  On a person's machine, their own setup adds to that:
+  personal skills, preferences, and logins keep working.
+  On a server there is no personal setup,
+  so an agent there starts from exactly the blueprint.
+  See [configuration layers](specs/layers.md).
 - **Speed wins.**
   When fast startup and exact reproducibility pull apart,
   pick the faster option and make the trade-off visible.
@@ -83,9 +91,12 @@ but design choices should not block the later ones.
   Deciding which agent runs which task, where, and when
   belongs to whatever starts the agents:
   a person, a CI pipeline, a Kubernetes controller, a software factory.
-- **Sandboxing.**
-  Cozi keeps the owner's personal configuration away from the harness.
-  It does not restrict filesystem or network access.
+- **Sandboxing and isolation.**
+  Cozi does not hide the owner's own configuration from the harness,
+  and does not restrict filesystem or network access.
+  Partial isolation cannot be made reliable across harnesses,
+  and full isolation is a sandbox.
+  Servers get a clean starting point by running only the blueprint.
 - **Building the project's code.**
   Each repository owns its build toolchain and dependencies.
 

@@ -124,7 +124,13 @@ An agent follows it to create, join, sync, and change workspaces.
 - Disable self-updates in the devShell
   (`DISABLE_AUTOUPDATER=1`, `OPENCODE_DISABLE_AUTOUPDATE=1`).
 
-### Isolating the harness from the owner's config
+### Isolating the harness from the owner's config (dropped)
+
+The skill tried this, and Cozi drops it:
+partial isolation leaked through opencode's config search,
+and full isolation is a sandbox.
+See [configuration layers](specs/layers.md) for the decision.
+What the skill does and what was learned:
 
 Pinning binaries is not enough:
 the owner's global config, skills, and instruction files would still leak in.
@@ -135,7 +141,10 @@ Verified per harness:
   from `$XDG_CONFIG_HOME` and `$HOME`.
   A shell that sets `XDG_CONFIG_HOME` explicitly
   makes overriding `HOME` alone insufficient.
-- opencode stops at the git root when looking for `AGENTS.md`.
+- opencode was believed to stop at the git root.
+  That is wrong for its config:
+  it loads `opencode.json`, `.opencode/`, `.claude/`, and `.agents/` from every folder above the workspace,
+  including the owner's `~/.opencode/` and `~/.agents/skills/`.
 - Claude Code loads `CLAUDE.md` and `AGENTS.md` from **every** folder above its working folder,
   past the git root.
   The `claudeMdExcludes` setting blocks them;
@@ -225,7 +234,6 @@ and repository managers like `mani` and `mr`.
 - A first real workspace created with the current skill.
 - Whether direnv's `use flake` works well in a workspace,
   and whether nix-direnv is worth adding for caching.
-- Whether SSH clones and pushes work inside the harness with the changed `HOME`.
 - A minimal first loop:
   a manifest of repositories and devShells,
   a mirror cache for the repositories,
